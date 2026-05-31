@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Binance Testnet Bot · Python</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #121a2b;
+    --border: #1f2a44;
+    --text: #eaf0ff;
+    --muted: #8696b7;
+    --green: #34d399;
+    --red: #f87171;
+    --gold: #fbbf24;
+    --blue: #60a5fa;
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 20px;
+  }
+  h1 { margin: 0 0 16px; font-size: 18px; display: flex; align-items: center; gap: 10px }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700 }
+  .pill.live { background: rgba(52,211,153,.15); color: var(--green) }
+  .pill.reconnecting, .pill.starting { background: rgba(251,191,36,.15); color: var(--gold) }
+  .pill.stopped, .pill.error { background: rgba(248,113,113,.15); color: var(--red) }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px }
+  .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px }
+  .value { font-size: 20px; font-weight: 700; margin-top: 4px }
+  .row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; font-size: 13px }
+  .row .k { color: var(--muted) }
+  .pos { color: var(--green) } .neg { color: var(--red) } .muted { color: var(--muted) }
+  .events { max-height: 320px; overflow-y: auto; font-size: 12px; line-height: 1.6 }
+  .events div { border-bottom: 1px dashed var(--border); padding: 4px 0 }
+  .events span.t { color: var(--muted); margin-right: 8px }
+  a.link { color: var(--blue); text-decoration: none }
+  a.link:hover { text-decoration: underline }
+  .footer { color: var(--muted); font-size: 12px; margin-top: 14px }
+  .score-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-top: 8px; position: relative }
+  .score-bar .fill { position: absolute; top: 0; bottom: 0; left: 50%; transform-origin: left center }
+  .score-bar .fill.pos { background: var(--green) }
+  .score-bar .fill.neg { background: var(--red); transform-origin: right center; left: auto; right: 50% }
+  .chart-wrap { height: 520px; margin-top: 10px }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 11px }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; margin-right: 5px }
+  .checks { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-top: 10px }
+  .check { border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; font-size: 12px; color: var(--muted) }
+  .check.ok { color: var(--green); border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.07) }
+  .check.no { color: var(--muted); background: rgba(255,255,255,.02) }
+  .signal-box { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 10px }
+  .signal-card { border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; background: rgba(255,255,255,.02); font-size: 12px }
+  .tf-tabs { display: flex; gap: 4px; border: 1px solid var(--border); border-radius: 8px; padding: 3px; background: rgba(0,0,0,.18) }
+  .tf-tabs button { background: transparent; color: var(--muted); border: 0; border-radius: 6px; padding: 5px 8px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer }
+  .tf-tabs button.active { background: var(--blue); color: #07111f }
+  .tf-tabs button:hover:not(.active) { background: rgba(255,255,255,.08); color: var(--text) }
+</style>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <h1>
+    🐍 Binance Testnet Bot
+    <span id="status" class="pill starting">starting</span>
+    <span style="font-size:12px;color:var(--muted);font-weight:400">
+      · <a class="link" href="https://testnet.binancefuture.com" target="_blank">Mở Binance Testnet để xem chi tiết lệnh</a>
+    </span>
+  </h1>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="label">Symbol · Interval · Leverage</div>
+      <div class="value" id="symbol">—</div>
+      <div style="margin-top:10px">
+        <div class="label" style="margin-bottom:4px">Loại đầu tư (preset)</div>
+        <select id="presetSel" style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-family:inherit"></select>
+        <button id="presetBtn" style="margin-top:6px;width:100%;background:var(--blue);color:#0b1220;border:0;border-radius:6px;padding:6px 8px;font-weight:700;cursor:pointer">Áp dụng preset</button>
+        <div id="presetMsg" style="font-size:11px;color:var(--muted);margin-top:6px">—</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="label">Mark price</div>
+      <div class="value" id="price">—</div>
+    </div>
+    <div class="panel">
+      <div class="label">Wallet (USDT)</div>
+      <div class="value" id="wallet">—</div>
+      <div class="row"><span class="k">Available</span><span id="available">—</span></div>
+    </div>
+    <div class="panel">
+      <div class="label">HTF bias (long-term direction)</div>
+      <div class="value" id="htfBias">—</div>
+      <div class="row"><span class="k">Source</span><span id="htfSource">—</span></div>
+      <div class="row"><span class="k">Precision mode</span><span id="precMode">—</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px" id="precRule">—</div>
+    </div>
+    <div class="panel">
+      <div class="label">Composite Score (LTF)</div>
+      <div class="value" id="score">0</div>
+      <div class="score-bar"><div id="scoreFill" class="fill pos" style="width:0%"></div></div>
+      <div class="row"><span class="k">RSI14</span><span id="rsi">—</span></div>
+      <div class="row"><span class="k">MACD hist</span><span id="macd">—</span></div>
+      <div class="row"><span class="k">ATR14</span><span id="atr">—</span></div>
+    </div>
+    <div class="panel">
+      <div class="label">Position</div>
+      <div class="value" id="direction">FLAT</div>
+      <div class="row"><span class="k">Size</span><span id="qty">0</span></div>
+      <div class="row"><span class="k">Entry</span><span id="entry">—</span></div>
+      <div class="row"><span class="k">uPnL</span><span id="upnl">—</span></div>
+      <div class="row"><span class="k">SL</span><span id="sl">—</span></div>
+      <div class="row"><span class="k">TP</span><span id="tp">—</span></div>
+      <div class="row"><span class="k">Liq.</span><span id="liq">—</span></div>
+    </div>
+    <div class="panel" style="grid-column: 1 / -1">
+      <div class="toolbar">
+        <div>
+          <div class="label">Đồ thị giá + điểm mua tối ưu</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">
+            Marker xanh = BUY tối ưu, vàng = BUY tốt, đỏ = vùng nên thoát/chốt.
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#34d399"></i>EMA21</span>
+          <span><i class="dot" style="background:#60a5fa"></i>EMA55</span>
+          <span><i class="dot" style="background:#fbbf24"></i>EMA200</span>
+          <span><i class="dot" style="background:#a78bfa"></i>VWAP</span>
+          <span><i class="dot" style="background:#64748b"></i>Bollinger</span>
+          <span><i class="dot" style="background:#38bdf8"></i>Fib 0.382</span>
+          <span><i class="dot" style="background:#f59e0b"></i>Fib 0.500/0.618</span>
+          <span><i class="dot" style="background:#fb7185"></i>Fib 0.786</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="tf-tabs" id="tfTabs">
+            <button data-interval="5m" class="active">5M</button>
+            <button data-interval="15m">15M</button>
+            <button data-interval="1h">1H</button>
+            <button data-interval="4h">4H</button>
+            <button data-interval="1d">1D</button>
+          </div>
+          <span id="chartTfLabel" style="font-size:12px;color:var(--muted)">—</span>
+        </div>
+      </div>
+      <div id="chart" class="chart-wrap"></div>
+      <div class="signal-box">
+        <div class="signal-card">
+          <div class="label">BUY gần nhất</div>
+          <div id="latestBuy" style="font-size:14px;margin-top:5px">—</div>
+        </div>
+        <div class="signal-card">
+          <div class="label">Indicator thêm</div>
+          <div id="indicatorSummary" style="font-size:12px;margin-top:5px;line-height:1.7">—</div>
+        </div>
+      </div>
+      <div id="signalChecks" class="checks"></div>
+    </div>
+    <div class="panel" style="grid-column: 1 / -1">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="label">Tổng kết các lệnh (biệt lập)</div>
+        <button id="resetBtn" style="background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">Reset stats</button>
+      </div>
+      <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:8px">
+        <div class="row"><span class="k">Tổng lệnh</span><span id="agg_count">0</span></div>
+        <div class="row"><span class="k">Thắng</span><span id="agg_wins" class="pos">0</span></div>
+        <div class="row"><span class="k">Thua</span><span id="agg_losses" class="neg">0</span></div>
+        <div class="row"><span class="k">Win rate</span><span id="agg_wr">—</span></div>
+        <div class="row"><span class="k">Net PnL</span><span id="agg_net">—</span></div>
+        <div class="row"><span class="k">Lãi (gross)</span><span id="agg_gp" class="pos">—</span></div>
+        <div class="row"><span class="k">Lỗ (gross)</span><span id="agg_gl" class="neg">—</span></div>
+        <div class="row"><span class="k">Phí tổng</span><span id="agg_fees" class="muted">—</span></div>
+        <div class="row"><span class="k">Profit factor</span><span id="agg_pf">—</span></div>
+        <div class="row"><span class="k">10 lệnh gần nhất</span><span id="agg_last10">—</span></div>
+        <div class="row"><span class="k">Best</span><span id="agg_best" class="pos">—</span></div>
+        <div class="row"><span class="k">Worst</span><span id="agg_worst" class="neg">—</span></div>
+      </div>
+      <div style="overflow-x:auto;margin-top:12px">
+        <table id="tradeTable" style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead>
+            <tr style="color:var(--muted);text-align:left;border-bottom:1px solid var(--border)">
+              <th style="padding:6px 8px">#</th>
+              <th style="padding:6px 8px">Side</th>
+              <th style="padding:6px 8px">Entry</th>
+              <th style="padding:6px 8px">Exit</th>
+              <th style="padding:6px 8px">Qty</th>
+              <th style="padding:6px 8px">Margin</th>
+              <th style="padding:6px 8px">Fees</th>
+              <th style="padding:6px 8px">Net PnL</th>
+              <th style="padding:6px 8px">ROE</th>
+              <th style="padding:6px 8px">Open→Close</th>
+              <th style="padding:6px 8px">Reason</th>
+            </tr>
+          </thead>
+          <tbody id="tradeBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel" style="grid-column: 1 / -1">
+      <div class="label">Event log (chi tiết từng lệnh xem trên Binance Testnet)</div>
+      <div class="events" id="events"></div>
+      <div id="err" class="neg" style="margin-top:8px;font-size:12px"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Auto refresh 2s · Click vào link "Mở Binance Testnet" để xem Positions, Open Orders, Trade History.
+  </div>
+
+<script>
+const fmt = (v, d=2) => v == null ? "—" : Number(v).toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d});
+const dirText = { long: "LONG", short: "SHORT", none: "FLAT" };
+let chart, candleSeries, ema21Series, ema55Series, ema200Series, vwapSeries, bbUpperSeries, bbLowerSeries;
+let fib382Series, fib500Series, fib618Series, fib786Series, fibSwingSeries;
+let chartInterval = "5m";
+
+function ensureChart() {
+  if (chart || !window.LightweightCharts) return;
+  const el = document.getElementById("chart");
+  chart = LightweightCharts.createChart(el, {
+    height: 520,
+    layout: { background: { color: "#121a2b" }, textColor: "#8696b7" },
+    grid: { vertLines: { color: "#1f2a44" }, horzLines: { color: "#1f2a44" } },
+    rightPriceScale: { borderColor: "#1f2a44" },
+    timeScale: { borderColor: "#1f2a44", timeVisible: true, secondsVisible: false },
+    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+  });
+  candleSeries = chart.addCandlestickSeries({
+    upColor: "#34d399", downColor: "#f87171",
+    borderUpColor: "#34d399", borderDownColor: "#f87171",
+    wickUpColor: "#34d399", wickDownColor: "#f87171",
+  });
+  ema21Series = chart.addLineSeries({ color: "#34d399", lineWidth: 1, priceLineVisible: false });
+  ema55Series = chart.addLineSeries({ color: "#60a5fa", lineWidth: 1, priceLineVisible: false });
+  ema200Series = chart.addLineSeries({ color: "#fbbf24", lineWidth: 2, priceLineVisible: false });
+  vwapSeries = chart.addLineSeries({ color: "#a78bfa", lineWidth: 1, priceLineVisible: false });
+  bbUpperSeries = chart.addLineSeries({ color: "#64748b", lineWidth: 1, lineStyle: 2, priceLineVisible: false });
+  bbLowerSeries = chart.addLineSeries({ color: "#64748b", lineWidth: 1, lineStyle: 2, priceLineVisible: false });
+  fib382Series = chart.addLineSeries({ color: "#38bdf8", lineWidth: 1, lineStyle: 2, priceLineVisible: false });
+  fib500Series = chart.addLineSeries({ color: "#fbbf24", lineWidth: 1, lineStyle: 2, priceLineVisible: false });
+  fib618Series = chart.addLineSeries({ color: "#f59e0b", lineWidth: 2, lineStyle: 2, priceLineVisible: false });
+  fib786Series = chart.addLineSeries({ color: "#fb7185", lineWidth: 1, lineStyle: 2, priceLineVisible: false });
+  fibSwingSeries = chart.addLineSeries({ color: "#eaf0ff", lineWidth: 1, lineStyle: 3, priceLineVisible: false });
+  window.addEventListener("resize", () => {
+    chart.applyOptions({ width: el.clientWidth, height: 520 });
+  });
+}
+
+function lineData(candles, values) {
+  return candles
+    .map((c, i) => values?.[i] == null ? null : ({ time: c.time, value: Number(values[i]) }))
+    .filter(Boolean);
+}
+
+function segmentData(startTime, endTime, value) {
+  return [{ time: startTime, value: Number(value) }, { time: endTime, value: Number(value) }];
+}
+
+function swingData(points) {
+  return (points || [])
+    .filter(p => p.time != null && p.value != null)
+    .map(p => ({ time: p.time, value: Number(p.value) }));
+}
+
+function setActiveTimeframe(interval) {
+  chartInterval = interval;
+  document.querySelectorAll("#tfTabs button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.interval === interval);
+  });
+}
+
+async function loadChartAnalysis() {
+  try {
+    ensureChart();
+    if (!chart) return;
+    const r = await fetch(`/api/chart-analysis?interval=${chartInterval}`, { cache: "no-store" });
+    if (!r.ok) return;
+    const data = await r.json();
+    const candles = data.candles || [];
+    candleSeries.setData(candles.map(c => ({
+      time: c.time, open: c.open, high: c.high, low: c.low, close: c.close
+    })));
+    ema21Series.setData(lineData(candles, data.overlays?.ema21));
+    ema55Series.setData(lineData(candles, data.overlays?.ema55));
+    ema200Series.setData(lineData(candles, data.overlays?.ema200));
+    vwapSeries.setData(lineData(candles, data.overlays?.vwap));
+    bbUpperSeries.setData(lineData(candles, data.overlays?.bbUpper));
+    bbLowerSeries.setData(lineData(candles, data.overlays?.bbLower));
+    [fib382Series, fib500Series, fib618Series, fib786Series].forEach(s => s.setData([]));
+    const fib = data.overlays?.fibonacci;
+    const fibMap = { fib382: fib382Series, fib500: fib500Series, fib618: fib618Series, fib786: fib786Series };
+    (fib?.levels || []).forEach(level => {
+      fibMap[level.key]?.setData(segmentData(level.startTime, level.endTime, level.price));
+    });
+    fibSwingSeries.setData(swingData(fib?.swing));
+    candleSeries.setMarkers((data.markers || []).map(m => ({
+      time: m.time, position: m.position, color: m.color, shape: m.shape, text: m.text
+    })));
+    document.getElementById("chartTfLabel").textContent = `${data.symbol || ""} ${data.interval || chartInterval}`;
+    const latest = data.latestBuy;
+    document.getElementById("latestBuy").innerHTML = latest
+      ? `<span class="${latest.confidence >= 85 ? 'pos' : ''}">${latest.text}</span> · ${fmt(latest.price)}`
+      : `<span class="muted">Chưa có BUY marker trong dữ liệu đang hiển thị</span>`;
+    const sum = data.indicatorSummary || {};
+    document.getElementById("indicatorSummary").innerHTML =
+      `EMA200: ${fmt(sum.ema200)} · VWAP: ${fmt(sum.vwap)}<br>` +
+      `RSI14: ${fmt(sum.rsi14, 2)} · MACD: ${fmt(sum.macdHist, 4)} · ATR14: ${fmt(sum.atr14, 2)}<br>` +
+      `Stoch K/D: ${fmt(sum.stochK, 1)} / ${fmt(sum.stochD, 1)} · ADX14: ${fmt(sum.adx14, 1)}`;
+    document.getElementById("signalChecks").innerHTML = (data.latestChecks || []).map(c =>
+      `<div class="check ${c.ok ? 'ok' : 'no'}">${c.ok ? '✓' : '·'} ${c.name} <span style="float:right">${c.weight}</span></div>`
+    ).join("");
+  } catch (e) {
+    document.getElementById("latestBuy").textContent = "Không tải được chart analysis";
+  }
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/status", { cache: "no-store" });
+    if (!r.ok) return;
+    const s = await r.json();
+
+    const st = document.getElementById("status");
+    st.className = "pill " + s.status;
+    st.textContent = s.status;
+
+    document.getElementById("symbol").textContent =
+      `${s.symbol} · ${s.interval} · ${s.leverage}x`;
+    document.getElementById("price").textContent = fmt(s.last_price);
+    document.getElementById("wallet").textContent = fmt(s.wallet);
+    document.getElementById("available").textContent = fmt(s.available);
+
+    const score = s.last_score || 0;
+    document.getElementById("score").textContent = score;
+    const fill = document.getElementById("scoreFill");
+    if (score >= 0) {
+      fill.className = "fill pos";
+      fill.style.width = Math.min(50, score / 2) + "%";
+    } else {
+      fill.className = "fill neg";
+      fill.style.width = Math.min(50, -score / 2) + "%";
+    }
+
+    const htf = document.getElementById("htfBias");
+    const bv = s.htf_bias || 0;
+    htf.textContent = bv > 0 ? "BULL ▲" : bv < 0 ? "BEAR ▼" : "NEUTRAL —";
+    htf.className = "value " + (bv > 0 ? "pos" : bv < 0 ? "neg" : "muted");
+    document.getElementById("htfSource").textContent = `${s.htf_interval} · ${s.htf_method}`;
+    const pm = document.getElementById("precMode");
+    pm.textContent = s.precision_mode ? "ON (≥90% rule)" : "OFF";
+    pm.className = s.precision_mode ? "pos" : "muted";
+    document.getElementById("precRule").textContent = s.precision_rule || "—";
+
+    document.getElementById("rsi").textContent = fmt(s.rsi, 2);
+    document.getElementById("macd").textContent = s.macd_hist == null ? "—" : Number(s.macd_hist).toFixed(4);
+    document.getElementById("atr").textContent = fmt(s.atr, 2);
+
+    const dir = document.getElementById("direction");
+    dir.textContent = dirText[s.direction] || "FLAT";
+    dir.className = "value " + (s.direction === "long" ? "pos" : s.direction === "short" ? "neg" : "muted");
+    document.getElementById("qty").textContent = fmt(Math.abs(s.position_amt), 4);
+    document.getElementById("entry").textContent = fmt(s.entry_price);
+    const upnl = document.getElementById("upnl");
+    upnl.textContent = (s.unrealized_pnl >= 0 ? "+" : "") + fmt(s.unrealized_pnl);
+    upnl.className = s.unrealized_pnl >= 0 ? "pos" : "neg";
+    document.getElementById("sl").textContent = fmt(s.stop_loss);
+    document.getElementById("tp").textContent = fmt(s.take_profit);
+    document.getElementById("liq").textContent = fmt(s.liquidation);
+
+    const ev = document.getElementById("events");
+    ev.innerHTML = (s.events || []).map(
+      e => `<div><span class="t">${e.time}</span>${e.msg}</div>`
+    ).join("");
+
+    // Aggregate stats
+    const a = s.aggregate || {};
+    document.getElementById("agg_count").textContent = a.count || 0;
+    document.getElementById("agg_wins").textContent = a.wins || 0;
+    document.getElementById("agg_losses").textContent = a.losses || 0;
+    document.getElementById("agg_wr").textContent = a.count ? (a.win_rate.toFixed(1) + "%") : "—";
+    const net = a.net_pnl || 0;
+    const netEl = document.getElementById("agg_net");
+    netEl.textContent = (net >= 0 ? "+" : "") + fmt(net) + " USDT";
+    netEl.className = net >= 0 ? "pos" : "neg";
+    document.getElementById("agg_gp").textContent = "+" + fmt(a.gross_profit || 0);
+    document.getElementById("agg_gl").textContent = "-" + fmt(a.gross_loss || 0);
+    document.getElementById("agg_fees").textContent = fmt(a.total_fees || 0, 3);
+    document.getElementById("agg_pf").textContent = a.profit_factor ? a.profit_factor.toFixed(2) : "—";
+    const l10 = a.last_n_net || 0;
+    document.getElementById("agg_last10").textContent =
+      `${a.last_n_count || 0} lệnh · ${(l10 >= 0 ? "+" : "")}${fmt(l10)} USDT · ${a.last_n_wins || 0}W`;
+    document.getElementById("agg_best").textContent = a.count ? ("+" + fmt(a.best_trade)) : "—";
+    document.getElementById("agg_worst").textContent = a.count ? fmt(a.worst_trade) : "—";
+
+    // Trades table
+    const tb = document.getElementById("tradeBody");
+    const trades = (s.trades || []).slice().reverse();
+    if (trades.length === 0) {
+      tb.innerHTML = `<tr><td colspan="11" style="padding:10px;color:var(--muted);text-align:center">Chưa có lệnh nào đóng. Đang chờ tín hiệu…</td></tr>`;
+    } else {
+      tb.innerHTML = trades.map(t => `
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:5px 8px">${t.id}</td>
+          <td style="padding:5px 8px" class="${t.side === 'LONG' ? 'pos' : 'neg'}">${t.side}</td>
+          <td style="padding:5px 8px">${fmt(t.entry_price)}</td>
+          <td style="padding:5px 8px">${fmt(t.exit_price)}</td>
+          <td style="padding:5px 8px">${Number(t.qty).toFixed(4)}</td>
+          <td style="padding:5px 8px">${fmt(t.margin)}</td>
+          <td style="padding:5px 8px" class="muted">${fmt(t.total_fees, 3)}</td>
+          <td style="padding:5px 8px" class="${t.net_pnl >= 0 ? 'pos' : 'neg'}">${(t.net_pnl >= 0 ? '+' : '') + fmt(t.net_pnl)}</td>
+          <td style="padding:5px 8px" class="${t.roe_pct >= 0 ? 'pos' : 'neg'}">${(t.roe_pct >= 0 ? '+' : '') + t.roe_pct.toFixed(2)}%</td>
+          <td style="padding:5px 8px" class="muted">${t.opened_at} → ${t.closed_at}</td>
+          <td style="padding:5px 8px" class="muted">${t.close_reason || ''}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("err").textContent = s.error ? "⚠ " + s.error : "";
+  } catch (e) { /* ignore */ }
+}
+async function loadPresets() {
+  try {
+    const r = await fetch("/api/presets");
+    if (!r.ok) return;
+    const data = await r.json();
+    const sel = document.getElementById("presetSel");
+    sel.innerHTML = "";
+    (data.presets || []).forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p.key;
+      opt.textContent = `${p.key} — ${p.label}`;
+      if (p.key === data.current) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    if (!data.current) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "(custom · .env)";
+      opt.selected = true;
+      sel.insertBefore(opt, sel.firstChild);
+    }
+  } catch (e) {}
+}
+
+document.getElementById("presetBtn").addEventListener("click", async () => {
+  const sel = document.getElementById("presetSel");
+  const name = sel.value;
+  const msg = document.getElementById("presetMsg");
+  if (!name) { msg.textContent = "Chọn 1 preset trước"; return; }
+  msg.textContent = "Đang áp dụng…";
+  try {
+    const r = await fetch("/api/preset", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ preset: name }),
+    });
+    const data = await r.json();
+    if (!r.ok) { msg.textContent = "Lỗi: " + (data.error || r.status); return; }
+    msg.textContent = data.noop ? "Đã ở preset này." : `Áp dụng: ${data.label || name}`;
+    poll();
+  } catch (e) {
+    msg.textContent = "Lỗi mạng";
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", async () => {
+  if (!confirm("Xoá toàn bộ thống kê lệnh đã đóng?")) return;
+  await fetch("/api/reset-stats", { method: "POST" });
+  poll();
+});
+
+document.querySelectorAll("#tfTabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    setActiveTimeframe(btn.dataset.interval);
+    loadChartAnalysis();
+  });
+});
+
+loadPresets();
+poll();
+loadChartAnalysis();
+setInterval(poll, 2000);
+setInterval(loadChartAnalysis, 5000);
+</script>
+</body>
+</html>

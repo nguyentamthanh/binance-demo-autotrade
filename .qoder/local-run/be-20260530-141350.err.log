@@ -1,0 +1,6 @@
+INFO:     Started server process [9384]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+14:14:33 WARNING bot :: Set margin type failed: Server disconnected without sending a response.
+14:14:56 WARNING bot :: Set leverage failed: 

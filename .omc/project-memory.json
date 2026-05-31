@@ -1,0 +1,211 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1779463842756,
+  "projectRoot": "C:\\Users\\ADMIN\\Desktop\\working\\binance-demo-autotrade",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "15.3.0",
+        "category": "fullstack"
+      },
+      {
+        "name": "react",
+        "version": "19.0.0",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.0.0",
+        "category": "frontend"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": null,
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "next dev --turbopack",
+      "build": "next build",
+      "start": "next start",
+      "lint": "next lint",
+      "typecheck": "tsc --noEmit"
+    }
+  },
+  "conventions": {
+    "namingStyle": "camelCase",
+    "importStyle": "ES modules",
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "app",
+      "components",
+      "lib"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "app": {
+      "path": "app",
+      "purpose": "Application code",
+      "fileCount": 3,
+      "lastAccessed": 1779463842706,
+      "keyFiles": [
+        "globals.css",
+        "layout.tsx",
+        "page.tsx"
+      ]
+    },
+    "components": {
+      "path": "components",
+      "purpose": "UI components",
+      "fileCount": 0,
+      "lastAccessed": 1779463842707,
+      "keyFiles": []
+    },
+    "hooks": {
+      "path": "hooks",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1779463842717,
+      "keyFiles": [
+        "useTradingBot.ts"
+      ]
+    },
+    "lib": {
+      "path": "lib",
+      "purpose": "Library code",
+      "fileCount": 10,
+      "lastAccessed": 1779463842718,
+      "keyFiles": [
+        "binance.ts",
+        "binanceFutures.ts",
+        "constants.ts",
+        "db.ts",
+        "execution.ts"
+      ]
+    },
+    "python-bot": {
+      "path": "python-bot",
+      "purpose": null,
+      "fileCount": 9,
+      "lastAccessed": 1779463842718,
+      "keyFiles": [
+        "app.py",
+        "binance_client.py",
+        "bot.py",
+        "index.html",
+        "indicators.py"
+      ]
+    },
+    "app\\api": {
+      "path": "app\\api",
+      "purpose": "API routes",
+      "fileCount": 0,
+      "lastAccessed": 1779463842719,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "python-bot\\bot.py",
+      "accessCount": 13,
+      "lastAccessed": 1779465315338,
+      "type": "file"
+    },
+    {
+      "path": "python-bot\\app.py",
+      "accessCount": 6,
+      "lastAccessed": 1779465322358,
+      "type": "file"
+    },
+    {
+      "path": "python-bot\\index.html",
+      "accessCount": 6,
+      "lastAccessed": 1779465365654,
+      "type": "file"
+    },
+    {
+      "path": "python-bot\\.env",
+      "accessCount": 3,
+      "lastAccessed": 1779464118200,
+      "type": "file"
+    },
+    {
+      "path": "lib\\constants.ts",
+      "accessCount": 2,
+      "lastAccessed": 1779463984508,
+      "type": "file"
+    },
+    {
+      "path": "python-bot\\strategy.py",
+      "accessCount": 2,
+      "lastAccessed": 1779464555139,
+      "type": "file"
+    },
+    {
+      "path": "python-bot\\binance_client.py",
+      "accessCount": 2,
+      "lastAccessed": 1779465240777,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 1,
+      "lastAccessed": 1779463945015,
+      "type": "file"
+    },
+    {
+      "path": "lib\\strategy.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779463958182,
+      "type": "file"
+    },
+    {
+      "path": "hooks\\useTradingBot.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779463958200,
+      "type": "file"
+    },
+    {
+      "path": "lib\\execution.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779463958360,
+      "type": "file"
+    },
+    {
+      "path": "python-bot\\README.md",
+      "accessCount": 1,
+      "lastAccessed": 1779464077011,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

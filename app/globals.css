@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-space-grotesk, "Space Grotesk", system-ui, sans-serif);
+
+  --color-brand-green: #1dd1a1;
+  --color-brand-red: #ff6b6b;
+  --color-brand-gold: #ffd166;
+  --color-brand-blue: #7bdff2;
+  --color-brand-orange: #ff9f43;
+  --color-brand-muted: #8fa8c7;
+  --color-brand-bg: #08111f;
+  --color-brand-panel: rgba(9, 20, 35, 0.82);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: #eff6ff;
+    background-color: #08111f;
+    background-image:
+      radial-gradient(circle at top left, rgba(123, 223, 242, 0.16), transparent 28%),
+      radial-gradient(circle at top right, rgba(255, 209, 102, 0.12), transparent 30%),
+      linear-gradient(135deg, #040913 0%, #08111f 45%, #0d1d33 100%);
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.5;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(9, 20, 35, 0.82);
+    border: 1px solid rgba(145, 191, 255, 0.18);
+    border-radius: 1.5rem;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 1.375rem;
+  }
+
+  .metric-tile {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 1rem;
+    padding: 1rem;
+  }
+
+  .status-live  { color: #1dd1a1; }
+  .status-idle  { color: #ffd166; }
+  .status-error { color: #ff6b6b; }
+  .positive     { color: #1dd1a1; }
+  .negative     { color: #ff6b6b; }
+}

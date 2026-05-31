@@ -1,0 +1,27 @@
+INFO:     127.0.0.1:61357 - "GET /api/status HTTP/1.1" 200 OK
+
+  >>>  Opening UI: http://127.0.0.1:8000  <<<
+
+INFO:     127.0.0.1:61357 - "GET /api/signal-backtest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62373 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55288 - "GET /api/chart-analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55228 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59233 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55288 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52990 - "GET /api/chart-analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55228 - "GET /api/chart-analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52093 - "GET /api/signal-backtest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52016 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59233 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55288 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52990 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51273 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49191 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58327 - "GET /api/signal-backtest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53879 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52016 - "GET /api/chart-analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59233 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55288 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52990 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49191 - "GET /api/presets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61241 - "GET /api/signal-backtest HTTP/1.1" 200 OK

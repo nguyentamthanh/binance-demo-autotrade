@@ -1,0 +1,103 @@
+INFO:     Started server process [23364]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+14:39:37 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/time "HTTP/1.1 200 OK"
+14:39:37 INFO httpx :: HTTP Request: POST https://testnet.binancefuture.com/fapi/v1/marginType?symbol=BTCUSDT&marginType=ISOLATED&timestamp=1780126777947&recvWindow=5000&signature=cbf9682dffe78220401c1a2624bb7c81a840ff88fb9ac654be68f1eb7e919906 "HTTP/1.1 400 Bad Request"
+14:39:38 INFO httpx :: HTTP Request: POST https://testnet.binancefuture.com/fapi/v1/leverage?symbol=BTCUSDT&leverage=15&timestamp=1780126778068&recvWindow=5000&signature=a847488f0f3aefc830846ae2b96abe4e4d125f0487261fc1c83924cd21e23a26 "HTTP/1.1 200 OK"
+14:39:38 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=5m&limit=100 "HTTP/1.1 200 OK"
+14:39:38 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126778257&recvWindow=5000&signature=ca07e527bab286139d8ffce90792fa3301293197e35224c57b1e023e21d266ba "HTTP/1.1 200 OK"
+14:39:38 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126778365&recvWindow=5000&signature=cbee5612fc77493854ea116bf560261b5597c1583ffe51480d2055a7ee581983 "HTTP/1.1 200 OK"
+14:39:38 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=250 "HTTP/1.1 200 OK"
+14:39:38 INFO bot :: HTF bias → BEAR (1h/ema200_close)
+14:39:38 INFO bot :: Bot started · BTCUSDT 5m 15x · HTF 1h/ema200_close
+14:39:38 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126778558&recvWindow=5000&signature=a1762ac8c1206950ceeaf4ad7f1433ff5f44d789034d196673f39c2968b10299 "HTTP/1.1 200 OK"
+14:39:38 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=250 "HTTP/1.1 200 OK"
+14:39:38 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126778662&recvWindow=5000&signature=5d630ec3cd48ae5668269bff23910dcbae4c29463b636e1d45d7b32c57ae51a7 "HTTP/1.1 200 OK"
+14:39:41 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126781766&recvWindow=5000&signature=cf7367ad03959e4e50313c79f6b467a861feb437a5cd9549bb413a5b8a52385c "HTTP/1.1 200 OK"
+14:39:42 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126781958&recvWindow=5000&signature=8834c0a0208c326b6e020e67f98a4613a5cb7286dd411a9553f542176ee7ff04 "HTTP/1.1 200 OK"
+14:39:45 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126785218&recvWindow=5000&signature=bb462ae9e3723571bb93ad06d35cc061c1b17f13765932a5adace87617aa548a "HTTP/1.1 200 OK"
+14:39:45 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126785327&recvWindow=5000&signature=903fa3bf4ad8d250cf6442cf8d2766ce37016cc2d9559be907f5a79b6662c6ae "HTTP/1.1 200 OK"
+14:39:48 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126788433&recvWindow=5000&signature=32833a5f77d86f3ef1fdf0f5a8cf7eb701d39c09a042ac47787562a4623f6c52 "HTTP/1.1 200 OK"
+14:39:48 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126788535&recvWindow=5000&signature=f7d1b99253279f279886a298b497689d8a39b92a83b2e42e897e1efaf224a238 "HTTP/1.1 200 OK"
+14:39:51 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126791739&recvWindow=5000&signature=f391f19a4df11015c9b9fecbe92e2800b033652ae2268b5aeb4d1ac0db7605d3 "HTTP/1.1 200 OK"
+14:39:51 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126791839&recvWindow=5000&signature=7ea1d34f955ee77d08a3d753c8c172c634be8acf671fe812bada92c797343710 "HTTP/1.1 200 OK"
+14:39:54 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126794939&recvWindow=5000&signature=07eea823ddb81263cd0ca4f7fb3f81b6c584c88aa4ea4db0dcef31d1200bff79 "HTTP/1.1 200 OK"
+14:39:54 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126795044&recvWindow=5000&signature=ca9c6ab1cbc790061c9f8d05dce2927b23ba1e021a1fe3e7ca44cbcaaff7d8b9 "HTTP/1.1 200 OK"
+14:39:58 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126798174&recvWindow=5000&signature=06cb791df84f4d6c8a1d58c322d1b5ef7fb177da31ef5a7b0711354a918dc2f5 "HTTP/1.1 200 OK"
+14:39:58 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126798281&recvWindow=5000&signature=5f16b2640e34e8bfc7bb9590d0189504061e9f62d628ff1fcea93dc9872e30c1 "HTTP/1.1 200 OK"
+14:40:01 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126801372&recvWindow=5000&signature=342642428397b44d83ffbecc4bea62ae9666eccf9376069b42309109f527f120 "HTTP/1.1 200 OK"
+14:40:01 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126801475&recvWindow=5000&signature=6bd539faea30eeadc0bdd0617ac9dd5efeac01b8f7b182bc750ee801755b8b7a "HTTP/1.1 200 OK"
+14:40:04 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126804620&recvWindow=5000&signature=e85e64f69d061c57949bce4f625aed150bcd9adee7eed99c0ab615f86c12413d "HTTP/1.1 200 OK"
+14:40:04 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126804721&recvWindow=5000&signature=f5dda7cf1ff07cfecb649b6d805dbe8f295fcb3e7680c3a2fb6d3fc79b93d52e "HTTP/1.1 200 OK"
+14:40:07 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126807833&recvWindow=5000&signature=dffd553c404c41521011593d17855dbb9a896d4e6807184732c73412bf31865a "HTTP/1.1 200 OK"
+14:40:07 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126807936&recvWindow=5000&signature=bbed5f0e893b518a18c40c8bdaac1a1a4cc2061a6bf70a56b74bdf54f21135a8 "HTTP/1.1 200 OK"
+14:40:12 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126811576&recvWindow=5000&signature=7489dfc3ccd54a61d020e500915fe1de2220474fa547022cfe85163279028c74 "HTTP/1.1 200 OK"
+14:40:13 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126813325&recvWindow=5000&signature=652498ded1cbb506743631c124d830fb0727725f8e061e6488c743d392429411 "HTTP/1.1 200 OK"
+14:40:16 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126816447&recvWindow=5000&signature=a6d7ffb21a35845ed9b7a468d47eb951882ba9456c2e43ac73c1b5b2e53bc0a6 "HTTP/1.1 200 OK"
+14:40:16 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126816563&recvWindow=5000&signature=8c82371078e6301173459a9e5ac77c1b6f6c2cb3b8e88993713b154c1e7ba021 "HTTP/1.1 200 OK"
+14:40:19 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126819680&recvWindow=5000&signature=09bcd4857c39c55c987f7330e05216c5ff860ecfaec36b1fab09d9b040fa4f7f "HTTP/1.1 200 OK"
+14:40:19 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126819781&recvWindow=5000&signature=606a9ae76f51551286f4a2810d828634c43b2468873c7c6db6acf33f5c35f1c9 "HTTP/1.1 200 OK"
+14:40:22 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126822883&recvWindow=5000&signature=3ab35fad3d525e3587c11f3e73ed67ef0b12610620bea3dd710dcdeaa5409297 "HTTP/1.1 200 OK"
+14:40:22 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126822986&recvWindow=5000&signature=660f1f0cc568719a53094058695b4f10e73fa42459e249d4ddf857486595379e "HTTP/1.1 200 OK"
+14:40:26 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126826135&recvWindow=5000&signature=763c7e55487e47578f151ca427d42013b89d227c983485db06d0e6d44bfdb3aa "HTTP/1.1 200 OK"
+14:40:26 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126826264&recvWindow=5000&signature=73064f581d71a6f96d2f8ea959a2ca3f68ee991a191c348ef0611a246acd8ab5 "HTTP/1.1 200 OK"
+14:40:29 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126829371&recvWindow=5000&signature=552c99b3d250d8e7eccb7c7074f0b61ed7697f14ecfd5bb0c0b7a6313b91f967 "HTTP/1.1 200 OK"
+14:40:29 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126829484&recvWindow=5000&signature=454b97e4758570873aee17cb7f1b9b1c1583f7d45d2a9281c85ac198edadb76b "HTTP/1.1 200 OK"
+14:40:32 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126832583&recvWindow=5000&signature=2d37ce127fe73a4ed6dff165982c43db8ab5c31a9c212fb52f7631faba53df89 "HTTP/1.1 200 OK"
+14:40:32 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126832692&recvWindow=5000&signature=dc74c9b8ff9a8744e10ca96aac419afa20d2e1e6cd752e286932bd107bbff23b "HTTP/1.1 200 OK"
+14:40:35 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126835806&recvWindow=5000&signature=96eef997f17e131ffdddc1e0f9b606c98d1f0a2ba12330b9b56ce52267be587b "HTTP/1.1 200 OK"
+14:40:35 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126835917&recvWindow=5000&signature=84cf71f4ea03fd080e77a6a71c96e8e1a809f1ce8c6491a752f7943b7f8c99d8 "HTTP/1.1 200 OK"
+14:40:38 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=250 "HTTP/1.1 200 OK"
+14:40:38 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/time "HTTP/1.1 200 OK"
+14:40:39 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126839145&recvWindow=5000&signature=90b50b27961af0f5546c1a33ebe85a023110e16af02d49649c1a61ab98f850a9 "HTTP/1.1 200 OK"
+14:40:39 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126839276&recvWindow=5000&signature=da7a162ab7e01df9a42546ab4970d9d01a2c104b0c32ca3f9d6f5dd64a97f539 "HTTP/1.1 200 OK"
+14:40:42 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126842386&recvWindow=5000&signature=0ce62cdfd7a2a1eec949800fe0914a2b9b8e3ec01ca14cad37315203ecfdbda5 "HTTP/1.1 200 OK"
+14:40:42 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126842512&recvWindow=5000&signature=736d33939cf03222dd894cb6c37c0686c5517340d9e47d646d181b0ac6ae4d78 "HTTP/1.1 200 OK"
+14:40:44 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:40:45 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126845608&recvWindow=5000&signature=9aead48d34cc75bc43669e5fa4e27d1d91e977dc94acaccf539dc931ec9ecd5a "HTTP/1.1 200 OK"
+14:40:45 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126845719&recvWindow=5000&signature=fa6ff3470d683b194b17e0845ebdbfc6afe3999fbc97fb7c0c72c9a9ae6f9bc3 "HTTP/1.1 200 OK"
+14:40:47 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:40:48 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126848832&recvWindow=5000&signature=1499d496de43cade4bfa058c882d3a936bd20692a59d883f888321b88bdd89b0 "HTTP/1.1 200 OK"
+14:40:48 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126848947&recvWindow=5000&signature=69488dba5087ed90b79a0d370490a5b7c07499dc548dffe6d8cd3c707fe41ff8 "HTTP/1.1 200 OK"
+14:40:50 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:40:52 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126852055&recvWindow=5000&signature=e5e6c1af933406278f430407399e1c2af87729a5f3523f798e8be87bff99e79d "HTTP/1.1 200 OK"
+14:40:52 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126852165&recvWindow=5000&signature=c500779daa5f3abde5df2be171fbd0c8b0bba83f5aef3a47119c663839915656 "HTTP/1.1 200 OK"
+14:40:53 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:40:55 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126855258&recvWindow=5000&signature=c77d6fb5b7a0c57e6844fc9bcfa299c218dc1eac7c4361526da8e666b1846f45 "HTTP/1.1 200 OK"
+14:40:55 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126855366&recvWindow=5000&signature=caf333b3aa388e6a9ff864b7e526ff110a141baf830745d5297bd179df3ccc5f "HTTP/1.1 200 OK"
+14:40:56 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:40:58 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126858477&recvWindow=5000&signature=8a00597952f1945d65091b4d71e0941992c2630b40d89526a39c1c36dbc2dae2 "HTTP/1.1 200 OK"
+14:40:58 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126858586&recvWindow=5000&signature=02c341e866f9537fcd67c0ae220f1f3d576e28e7a106cd7196e1814b7edbd476 "HTTP/1.1 200 OK"
+14:40:59 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:41:01 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126861689&recvWindow=5000&signature=9f7e37777201a6e03b8ecf9255a6dd046eddab7f8c5d2598faeea3f54830b1ba "HTTP/1.1 200 OK"
+14:41:01 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126861787&recvWindow=5000&signature=2fba190f1265ed4a8a5ba60746bf8eae86cb8f41d8956fad1efbe1d6b78578e7 "HTTP/1.1 200 OK"
+14:41:02 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:41:04 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126864888&recvWindow=5000&signature=b41b8dd57ef7c8affabd8bf7c55f57831f96d397e390181bbf0630bfecfe2967 "HTTP/1.1 200 OK"
+14:41:04 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126864986&recvWindow=5000&signature=84f236628003f41809e4b9c543a9e2861bb15a43ae09a0f64af66a35bd0fde08 "HTTP/1.1 200 OK"
+14:41:05 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:41:08 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780126868100&recvWindow=5000&signature=dab12ba558bff9b6e12821e49b022723d9e83552c8da3afcd7abe1294b508d1a "HTTP/1.1 200 OK"
+14:41:08 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/positionRisk?symbol=BTCUSDT&timestamp=1780126868219&recvWindow=5000&signature=f804b752ba6dbf9e1756658ffa5f3ce9f690a3c9f6a303de821947cc3c82e0f5 "HTTP/1.1 200 OK"
+14:41:08 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:46:09 WARNING bot :: HTF refresh failed: 
+14:46:09 ERROR asyncio :: Task exception was never retrieved
+future: <Task finished name='Task-76' coro=<IocpProactor.accept.<locals>.accept_coro() done, defined at C:\Users\ADMIN\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\windows_events.py:564> exception=OSError(22, 'The specified network name is no longer available', None, 64, None)>
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\windows_events.py", line 567, in accept_coro
+    await future
+  File "C:\Users\ADMIN\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\ADMIN\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\windows_events.py", line 556, in finish_accept
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+OSError: [WinError 64] The specified network name is no longer available
+14:46:09 ERROR asyncio :: Accept failed on a socket
+socket: <asyncio.TransportSocket fd=588, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 845, in loop
+    conn, addr = f.result()
+                 ~~~~~~~~^^
+OSError: [WinError 64] The specified network name is no longer available
+14:46:09 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/klines?symbol=BTCUSDT&interval=1d&limit=500 "HTTP/1.1 200 OK"
+14:46:12 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v1/time "HTTP/1.1 200 OK"
+14:46:12 INFO httpx :: HTTP Request: GET https://testnet.binancefuture.com/fapi/v2/balance?timestamp=1780127172826&recvWindow=5000&signature=844b860bc54b82404f29a51356e6a66a69f61c2e6de561c98f5b03cac49e4f77 "HTTP/1.1 200 OK"

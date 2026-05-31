@@ -1,0 +1,5 @@
+symbol,ltf,htf,method,threshold,sl_mult,tp_mult,total_return_pct,max_drawdown_pct,sharpe,n_trades,win_rate_pct,profit_factor,avg_hold_candles,final_equity,wins,losses
+BTCUSDT,15m,4h,ema200_close,60,2.5,5.0,-0.11,0.18,-1.249,40,37.5,0.8,27.6,9989.09,15,25
+BTCUSDT,5m,4h,composite,60,2.5,3.0,-0.22,0.25,-4.122,67,43.3,0.52,19.2,9977.66,29,38
+ETHUSDT,15m,4h,composite,60,1.5,5.0,0.02,0.1,0.273,30,33.3,1.18,19.4,10002.2,10,20
+ETHUSDT,5m,4h,ema200_close,60,2.5,5.0,-0.14,0.2,-1.263,115,35.7,0.94,29.0,9986.49,41,74

@@ -1,0 +1,16 @@
+
+> binance-demo-autotrade@1.0.0 dev
+> next dev --turbopack --hostname 127.0.0.1 --port 3000
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+- Environments: .env.local
+✓ Ready in 1009ms
+
+ GET / 200 in 3.0s (next.js: 1055ms, application-code: 1964ms)
+ GET / 200 in 256ms (next.js: 21ms, application-code: 236ms)
+ GET / 200 in 193ms (next.js: 32ms, application-code: 161ms)
+✓ Compiled in 2s
+ GET / 200 in 2.7s (next.js: 845ms, application-code: 1853ms)
+[?25h

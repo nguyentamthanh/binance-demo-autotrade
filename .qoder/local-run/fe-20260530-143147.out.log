@@ -1,0 +1,33 @@
+
+> binance-demo-autotrade@1.0.0 dev
+> next dev --turbopack --hostname 127.0.0.1 --port 3000
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+- Environments: .env.local
+✓ Ready in 804ms
+
+ GET / 200 in 1750ms (next.js: 1128ms, application-code: 622ms)
+ GET / 200 in 406ms (next.js: 84ms, application-code: 323ms)
+ GET / 200 in 100ms (next.js: 44ms, application-code: 55ms)
+ GET / 200 in 335ms (next.js: 17ms, application-code: 318ms)
+ GET / 200 in 358ms (next.js: 16ms, application-code: 342ms)
+ GET / 200 in 169ms (next.js: 11ms, application-code: 157ms)
+✓ Compiled in 240ms
+ GET / 500 in 1759ms (next.js: 1487ms, application-code: 272ms)
+ GET / 500 in 24ms (next.js: 12ms, application-code: 12ms)
+ GET / 500 in 41ms (next.js: 16ms, application-code: 25ms)
+ GET / 500 in 51ms (next.js: 37ms, application-code: 14ms)
+ GET / 500 in 30ms (next.js: 12ms, application-code: 18ms)
+ GET / 500 in 51ms (next.js: 28ms, application-code: 23ms)
+ GET / 500 in 52ms (next.js: 31ms, application-code: 21ms)
+ GET / 500 in 23ms (next.js: 12ms, application-code: 11ms)
+ GET / 500 in 35ms (next.js: 17ms, application-code: 18ms)
+ GET / 500 in 48ms (next.js: 24ms, application-code: 24ms)
+ GET / 500 in 58ms (next.js: 37ms, application-code: 21ms)
+ GET / 500 in 25ms (next.js: 10ms, application-code: 15ms)
+ GET / 500 in 19ms (next.js: 9ms, application-code: 9ms)
+ GET / 500 in 29ms (next.js: 19ms, application-code: 10ms)
+✓ Compiled in 3.8s
+[?25h
